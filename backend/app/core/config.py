@@ -12,7 +12,7 @@ class Settings(BaseSettings):
     app_name: str = "FastAPI Application"
     debug: bool = False
     database_url: str
-    secret_key: str
+    # secret_key: str
 
 
 settings = Settings()

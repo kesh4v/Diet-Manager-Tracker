@@ -1,18 +1,23 @@
+from sqlalchemy.orm import DeclarativeBase
 from sqlalchemy.ext.asyncio import (
     AsyncSession,
     async_sessionmaker,
     create_async_engine,
 )
+from app.core.config import settings
 
-from app.config import settings
+
+class Base(DeclarativeBase):
+    pass
 
 
 engine = create_async_engine(
     settings.database_url,
+    echo=settings.debug,
     pool_pre_ping=True,
 )
 
-SessionLocal = async_sessionmaker(
+AsyncSessionLocal = async_sessionmaker(
     bind=engine,
     class_=AsyncSession,
     expire_on_commit=False,
@@ -20,5 +25,5 @@ SessionLocal = async_sessionmaker(
 
 
 async def get_db():
-    async with SessionLocal() as session:
+    async with AsyncSessionLocal() as session:
         yield session
