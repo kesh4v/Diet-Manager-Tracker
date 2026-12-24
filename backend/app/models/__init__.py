@@ -1,1 +1,1 @@
-# from app.models
+from app.models.user import User, UserProfile
