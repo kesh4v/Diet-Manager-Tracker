@@ -1,8 +1,6 @@
 import uuid
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
 from sqlalchemy import MetaData, Uuid
-from sqlalchemy.ext.asyncio import AsyncAttrs
-
 
 
 
@@ -14,7 +12,7 @@ NAMING_CONVENTION = {
     "pk": "pk_%(table_name)s",
 }
 
-class Base(AsyncAttrs, DeclarativeBase):
+class Base(DeclarativeBase):
 
     metadata = MetaData(
         naming_convention=NAMING_CONVENTION
